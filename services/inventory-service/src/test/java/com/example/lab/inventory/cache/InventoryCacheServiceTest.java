@@ -17,11 +17,11 @@ class InventoryCacheServiceTest {
     void warehouseKeyUsesRedisNamespaceVersion() {
         StringRedisTemplate redis = mock(StringRedisTemplate.class);
         ValueOperations<String, String> values = mock(ValueOperations.class);
+
         when(redis.opsForValue()).thenReturn(values);
         when(values.get("inventory:cache:version:WH-1")).thenReturn("7");
 
-        InventoryCacheService service = new InventoryCacheService(
-                redis, new ObjectMapper(), new SimpleMeterRegistry(), 30, 5000, 2000, true, true);
+        InventoryCacheService service = new InventoryCacheService(redis, new ObjectMapper(), new SimpleMeterRegistry());
 
         assertEquals("inventory:cache:data:WH-1:v7:page=0:size=50",
                 service.warehouseKey("WH-1", 0, 50));
@@ -32,8 +32,7 @@ class InventoryCacheServiceTest {
         StringRedisTemplate redis = mock(StringRedisTemplate.class);
         ValueOperations<String, String> values = mock(ValueOperations.class);
         when(redis.opsForValue()).thenReturn(values);
-        InventoryCacheService service = new InventoryCacheService(
-                redis, new ObjectMapper(), new SimpleMeterRegistry(), 30, 5000, 2000, true, true);
+        InventoryCacheService service = new InventoryCacheService(redis, new ObjectMapper(), new SimpleMeterRegistry());
 
         InventoryService.CachedInventoryPage page = new InventoryService.CachedInventoryPage(
                 List.of(new InventoryService.InventoryView(1L, 1L, "SKU-1", "Product 1", "WH-1", 10, 2, 0)),
